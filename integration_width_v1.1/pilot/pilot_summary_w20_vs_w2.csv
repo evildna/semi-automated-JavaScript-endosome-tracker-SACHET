@@ -1,0 +1,8 @@
+,20,2
+stacks,37.0,37.0
+stacks with re-seeds,9.0,8.0
+total re-seeds,138.0,75.0
+stacks with p95 > 100 nm,8.0,5.0
+median p95 centre error (nm),44.5,35.4
+median radius bias (px),-1.03,-0.13
+median |lag error| (s),4.1,3.8

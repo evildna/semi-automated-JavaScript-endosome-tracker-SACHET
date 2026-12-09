@@ -1,0 +1,14 @@
+A_snr08
+  pixel size      0.108 um
+  radius          6.0 px (0.648 um)
+  PSF_SIGMA       1.5 px   <- set this in the script
+  LINE_LENGTH     >= 13 px   <- set this in the script
+  NUM_ANGLES      (record the value you used)
+  seed point      (46.89, 48.58) on frame 1
+  frames          100 at 10.0 s
+  per-pixel SNR   8
+  true tau1/tau2  60.0 / 90.0 s, lag 120.0 s
+  note            SNR sweep; R=6 px
+
+Save the Polygon Metric table here as 'Polygon Metric.csv' (and Values.csv / RoiSet.zip if you like),
+then rename this folder from TODO_Output_... to Output_...

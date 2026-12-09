@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: >-
+  This software accompanies a manuscript that is not yet published.
+  Please contact the authors before citing or redistributing.
+title: "SACHET: Seeded Adaptive Contour & Hollow Endosome Tracking"
+abstract: >-
+  Semi-automated tracking of individual maturing endosomes in two-channel,
+  extended-depth-of-field time-lapse microscopy. SACHET fits a closed contour to the rim
+  of a hollow organelle rather than to an intensity centroid, and reports per-frame shape
+  descriptors together with the mean intensity of each channel within the contour ring.
+type: software
+authors:
+  - family-names: Hu
+    given-names: Xian
+    affiliation: "Department of Biosciences, University of Oslo, Oslo, Norway"
+  - family-names: Mateus
+    given-names: Duarte
+    affiliation: "Department of Biosciences, University of Oslo, Oslo, Norway"
+  - family-names: Rødseth
+    given-names: Anna Vik
+  - family-names: Manovaseegaran
+    given-names: Vinodha
+    affiliation: "Department of Biosciences, University of Oslo, Oslo, Norway"
+  - family-names: Xu
+    given-names: Xiaochun
+  - family-names: Sheetz
+    given-names: Mike
+    affiliation: "University of Texas Medical Branch, Galveston, Texas, USA"
+  - family-names: Margadant
+    given-names: Felix
+    affiliation: "CanCell, Oslo, Norway"
+  - family-names: Bakke
+    given-names: Oddmund
+    affiliation: "Department of Biosciences, University of Oslo, Oslo, Norway"
+keywords:
+  - endosome maturation
+  - particle tracking
+  - ImageJ
+  - Fiji
+  - live-cell imaging
+  - extended depth of field
+license: MIT
+version: 0.1.0
+# TODO before release: add repository-code, doi (Zenodo), date-released,
+# preferred-citation (the accompanying paper), and ORCIDs for each author.
