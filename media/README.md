@@ -12,3 +12,9 @@ before publication; the Fiji windows, the image and the *Polygon Metric* table a
 The run it shows is not necessarily the one in `examples/Rab5Rab7/`: the contour
 coordinates in its results table differ from that dataset's, although the kinetics are of the
 same kind.
+
+## `SACHET_overview.gif`
+
+The same movie reduced to 380 px and 7 frames per second, so that it plays by itself at the
+top of the main README; GitHub does not play an mp4 stored in a repository. It is made from
+the blurred mp4, not from the original recording.

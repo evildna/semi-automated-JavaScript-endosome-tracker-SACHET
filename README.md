@@ -11,6 +11,12 @@ endosomes whose two labels change intensity in antiphase during maturation
 (for example a Rab5 → Rab7a switch), where centroid-based particle trackers lose the
 object as its labelling inverts.
 
+[![SACHET overview](media/SACHET_overview.gif)](media/SACHET_overview.mp4)
+
+The whole cell, one endosome, the tracking running in Fiji, and the curve fit.
+Click the animation for the full-resolution movie
+([`media/SACHET_overview.mp4`](media/SACHET_overview.mp4), 38 s, 1080 x 1080).
+
 ---
 
 ## How it works
@@ -131,9 +137,9 @@ The demo data are synthetic; no experimental images are distributed in this repo
 
 ## Overview movie
 
-[`media/SACHET_overview.mp4`](media/SACHET_overview.mp4) is a 38-second overview: the whole
-cell, one endosome, the tracking running in Fiji, and the curve fit. See
-[media/README.md](media/README.md).
+The animation at the top of this page is a reduced version of
+[`media/SACHET_overview.mp4`](media/SACHET_overview.mp4), the 38-second overview in full
+resolution with sharper text. See [media/README.md](media/README.md).
 
 ## Example dataset (real data)
 

@@ -66,6 +66,10 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   behind Fiji in the screen-recording section was blurred before publication; the Fiji windows
   and the results table are untouched.
 
+### Added (2026-12-25, media)
+- `media/SACHET_overview.gif`, a 380 px, 7 fps version of the overview movie, embedded at the
+  top of the main README so that it plays on the front page and links to the full mp4.
+
 ### Known
 - The parameter settings behind the reference run in `examples/Rab5Rab7/expected_output/`
   are not yet recorded.
