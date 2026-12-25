@@ -60,6 +60,12 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   surroundings in all 61 frames, the median radius stays between 3.8 and 6.4 px, and the
   centroid moves by at most 2.4 px per frame.
 
+### Added (2026-12-25, media)
+- `media/SACHET_overview.mp4`, a 38-second overview of the method: whole cell, one endosome,
+  the tracking running in Fiji, and the curve fit (Rab5 τ = 62 ± 14 s, R² = 0.88). The desktop
+  behind Fiji in the screen-recording section was blurred before publication; the Fiji windows
+  and the results table are untouched.
+
 ### Known
 - The parameter settings behind the reference run in `examples/MAX_Rab5Rab7-1/expected_output/`
   are not yet recorded.

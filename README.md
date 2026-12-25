@@ -129,6 +129,12 @@ installation can be verified without any real data:
 
 The demo data are synthetic; no experimental images are distributed in this repository.
 
+## Overview movie
+
+[`media/SACHET_overview.mp4`](media/SACHET_overview.mp4) is a 38-second overview: the whole
+cell, one endosome, the tracking running in Fiji, and the curve fit. See
+[media/README.md](media/README.md).
+
 ## Example dataset (real data)
 
 `examples/MAX_Rab5Rab7-1/` holds a real two-colour recording of one maturing endosome, 61 frames
@@ -167,6 +173,7 @@ original/              the 2017-12-18 script, unmodified, for provenance
 test/                  original-vs-refactored equivalence test
 demo/                  synthetic test dataset, ground truth, expected output, generator, scorer
 examples/              real example recording with movie and illustrated instructions
+media/                 overview movie of the method
 pipeline/              SACHET Pipeline v1.0.1 for Fiji (five scripts, presets, docs)
 integration_width_v1.1/  script v1.1 and the integration-width comparison
 docs/                  known issues, refactoring record, validation procedure
