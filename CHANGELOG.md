@@ -36,8 +36,21 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   stateful as well, so `test/equivalence_test.js` fails on the old order (verified: 4 scenarios diverge
   with the previous script, all pass with the fix).
 
+### Added (2026-12-25)
+- `plugin/src/main/java/`, `plugin/pom.xml` and `plugin/src/main/resources/plugins.config`:
+  the full Java source of the contour-fitting plugin, version 0.1.2-SNAPSHOT dated
+  2018-10-20, recovered from its author Xiaochun Xu. The repository no longer depends on a
+  binary-only component.
+- `plugin/README.md` rewritten: build instructions, the provenance of the source, and the
+  class-by-class comparison showing that this source reproduces both 2017 plugin builds —
+  `PolarLines` compiles byte-identical to the 0.1.1 jar, three further classes are
+  byte-identical to both 2017 jars, the remaining four differ only in compilation metadata,
+  and setting `show_maxima_location = true` reproduces the 0.1.0 build used for the
+  published measurements, instruction for instruction.
 ### Known
-- The plugin is included only as a compiled jar; its source has not been located. See
-  `plugin/README.md`.
+- The plugin source still carries its `minimal-ij1-plugin` archetype identity
+  (`com.mycompany`, "My Company", a non-existent `Main-Class`), and its `pom.xml` declares
+  BSD while this repository is MIT. See `plugin/README.md`.
+- No release has been tagged and nothing has been archived for a DOI.
 - The refactor has not been executed against the plugin. See `docs/VALIDATION.md`.
 - Inherited measurement-path issues are catalogued in `docs/KNOWN_ISSUES.md`.

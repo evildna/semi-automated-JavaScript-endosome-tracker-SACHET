@@ -39,7 +39,10 @@ corrected measurement is spliced back into the correct row of the table.
 * Fiji / ImageJ 1.x with a Java 8 or later runtime.
 * The SACHET contour plugin (`lib/Demo_Plugins-0.1.0-SNAPSHOT.jar`), which supplies
   `com.mycompany.lineinterpolate.PolarLines` and
-  `com.mycompany.bayesian.MinimumErrorSolver`.
+  `com.mycompany.bayesian.MinimumErrorSolver`. Its Java source is in `plugin/`; the jar in
+  `lib/` is the build that produced the published measurements. To build the plugin
+  yourself, see [plugin/README.md](plugin/README.md) — JDK 8, Maven, and ImageJ 1.50i as
+  the only dependency.
 
 ## Installation
 
@@ -151,7 +154,7 @@ This covers control flow and bookkeeping, not the contour fitting itself — for
 ```
 scripts/               the tracking script (the entry point)
 lib/                   the compiled contour plugin
-plugin/                placeholder for the plugin's Java source (see plugin/README.md)
+plugin/                the plugin's Java source, pom.xml and plugins.config (see plugin/README.md)
 original/              the 2017-12-18 script, unmodified, for provenance
 test/                  original-vs-refactored equivalence test
 demo/                  synthetic test dataset, ground truth, expected output, generator, scorer
@@ -162,4 +165,5 @@ docs/                  known issues, refactoring record, validation procedure
 
 ## Licence
 
-MIT; see [LICENSE](LICENSE).
+MIT; see [LICENSE](LICENSE). Note that the recovered plugin's `pom.xml` still declares
+"Simplified BSD License"; the authors are reconciling the two.
