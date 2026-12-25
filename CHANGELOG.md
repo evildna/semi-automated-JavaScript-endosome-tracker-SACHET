@@ -47,7 +47,16 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   byte-identical to both 2017 jars, the remaining four differ only in compilation metadata,
   and setting `show_maxima_location = true` reproduces the 0.1.0 build used for the
   published measurements, instruction for instruction.
+### Added (2026-12-25, example data)
+- `examples/MAX_Rab5Rab7-1/`: a real two-colour recording of one maturing endosome (61 frames,
+  10.03 s interval, 110 nm pixels, maximum-intensity projection) with the seed coordinates
+  x = 51, y = 49, an illustrated step-by-step guide, a movie of the whole recording, a time
+  montage, a channel-intensity figure, the trace behind it and the script that regenerates them.
+  The figures are made in Python from the raw data and are documentation, not SACHET output; a
+  reference Polygon Metric table from a Fiji run is still to be added.
+
 ### Known
+- No reference Fiji output is included for `examples/MAX_Rab5Rab7-1/`.
 - The plugin source still carries its `minimal-ij1-plugin` archetype identity
   (`com.mycompany`, "My Company", a non-existent `Main-Class`), and its `pom.xml` declares
   BSD while this repository is MIT. See `plugin/README.md`.

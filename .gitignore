@@ -22,3 +22,4 @@ Thumbs.db
 # keep the demo's expected outputs and ground truth (csv rule above would drop them)
 !demo/**/*.csv
 !integration_width_v1.1/**/*.csv
+!examples/**/*.csv

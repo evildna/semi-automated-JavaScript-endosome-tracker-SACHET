@@ -129,6 +129,14 @@ installation can be verified without any real data:
 
 The demo data are synthetic; no experimental images are distributed in this repository.
 
+## Example dataset (real data)
+
+`examples/MAX_Rab5Rab7-1/` holds a real two-colour recording of one maturing endosome, 61 frames
+at 10.03 s and 110 nm pixels, with the seed coordinates, a movie, illustrated step-by-step
+instructions and the parameter values to use. See
+[examples/MAX_Rab5Rab7-1/README.md](examples/MAX_Rab5Rab7-1/README.md). The synthetic stack in
+`demo/` remains the installation check with known ground truth.
+
 ## SACHET Pipeline (whole-cell candidates)
 
 `pipeline/` contains the five-step Fiji workflow (candidate finding with TrackMate, pre-runs, review,
@@ -158,6 +166,7 @@ plugin/                the plugin's Java source, pom.xml and plugins.config (see
 original/              the 2017-12-18 script, unmodified, for provenance
 test/                  original-vs-refactored equivalence test
 demo/                  synthetic test dataset, ground truth, expected output, generator, scorer
+examples/              real example recording with movie and illustrated instructions
 pipeline/              SACHET Pipeline v1.0.1 for Fiji (five scripts, presets, docs)
 integration_width_v1.1/  script v1.1 and the integration-width comparison
 docs/                  known issues, refactoring record, validation procedure
