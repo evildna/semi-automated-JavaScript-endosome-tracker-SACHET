@@ -16,8 +16,10 @@ what the analysis looks like on a cell.
 | Projection | maximum-intensity projection of a z-stack (`MAX_` prefix); SACHET works on this single plane |
 | Seed | **x = 51, y = 49** on frame 1 |
 
-The two channels are the early and the late marker of the same endosome. In the figures below
-they are shown as channel 1 in red and channel 2 in green, in file order.
+| Channels | channel 1 = **Rab7**, shown red; channel 2 = **Rab5**, shown green |
+
+The two channels are the late and the early marker of the same endosome, so this recording shows
+a Rab5 to Rab7 conversion: Rab5 is bright at the start and fades, Rab7 gains.
 
 ## Where to click
 
@@ -31,8 +33,8 @@ the rim that SACHET fits; the ring's radius here is about 5 px, 0.6 µm.
 ![Time montage](illustration/fig2_montage.png)
 
 Six frames across the movie, each a 4.4 µm crop that follows the endosome. The circle is 0.9 µm
-in radius. Channel 2 is bright at the start and fades; channel 1 gains over the same period. The
-endosome also travels about 1.4 µm, which is why re-seeding may be needed partway through.
+in radius. Rab5 is bright at the start and fades; Rab7 gains over the same period. The endosome also
+travels about 1.4 µm, which is why re-seeding may be needed partway through.
 
 ![Movie](illustration/movie_MAX_Rab5Rab7-1.gif)
 
@@ -41,8 +43,9 @@ The whole recording, 61 frames at about 7 frames per second, with the followed e
 ![Channel intensities](illustration/fig3_intensity.png)
 
 What the two channels do on this endosome, measured in a plain 0.9 µm disc that follows it and
-background-corrected with a surrounding annulus. Channel 2 falls from about 121 to 79 counts and
-channel 1 rises from about 19 to 41, so the balance between them inverts. **This is an
+background-corrected with a surrounding annulus. Rab5 falls from about 121 to 79 counts and Rab7
+rises from about 19 to 41, so the balance between them inverts: the conversion this method is
+built to measure. **This is an
 illustration of what is in the data, not SACHET output**: it uses a disc, not the fitted contour,
 and no deconvolution. The numbers behind it are in `illustration/illustration_trace.csv`.
 
@@ -84,7 +87,7 @@ Your run should show, in the *Polygon Metric* table:
 - a median radius of roughly 4 to 6 px throughout, never falling to the `MIN_MEDIAN_RADIUS`
   cut-off except where the track is genuinely lost;
 - a contour centroid that moves smoothly, by about 1.4 µm in total from frame 1 to frame 61;
-- the two channels' ring means changing in opposite directions, as in the figure above.
+- the Rab5 and Rab7 ring means changing in opposite directions, as in the figure above.
 
 A reference *Polygon Metric* table from a Fiji run on this file is **not yet included**; the
 figures here were produced in Python from the raw data. Add it under `expected_output/` once a

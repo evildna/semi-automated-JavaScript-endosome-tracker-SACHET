@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Regenerate the illustration figures, movie and trace for MAX_Rab5Rab7-1.tif.
 
+Channel 1 is Rab7 (shown red), channel 2 is Rab5 (shown green).
+
 These are documentation figures made from the raw data in Python. They are NOT SACHET
 output: the intensities come from a plain disc that follows the endosome, not from the
 fitted contour, and no deconvolution is applied.
@@ -51,7 +53,7 @@ cen = R[:, 2:4]
 np.savetxt(out / "illustration_trace.csv",
            np.column_stack([R[:, 0] + 1, R[:, 1], R[:, 2], R[:, 3], R[:, 4], R[:, 5]]),
            delimiter=",", fmt="%.2f",
-           header="frame,time_s,centre_x_px,centre_y_px,ch1_disc_mean_bgcorr,ch2_disc_mean_bgcorr",
+           header="frame,time_s,centre_x_px,centre_y_px,Rab7_ch1_disc_mean_bgcorr,Rab5_ch2_disc_mean_bgcorr",
            comments="")
 
 LO = np.percentile(A[:, 0], 1), np.percentile(A[:, 0], 99.7)
@@ -105,7 +107,7 @@ for j, t in enumerate(ts):
         ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values(): sp.set_visible(False)
     axes[0, j].set_title(f"{t * DT / 60:.1f} min", fontsize=9)
-for i, lab in enumerate(["channel 1", "channel 2", "merge"]):
+for i, lab in enumerate(["Rab7 (ch 1)", "Rab5 (ch 2)", "merge"]):
     axes[i, 0].set_ylabel(lab, fontsize=9)
 axes[2, 0].plot([2, 2 + 1 / PX], [2 * h - 3, 2 * h - 3], color="w", lw=2.5)
 fig.savefig(out / "fig2_montage.png"); plt.close(fig)
@@ -113,14 +115,14 @@ fig.savefig(out / "fig2_montage.png"); plt.close(fig)
 # --- figure 3: channel intensities
 t_min = R[:, 1] / 60
 fig, ax = plt.subplots(figsize=(7.2, 3.4), layout="constrained")
-for col, idx, lab in (("#C8102E", 4, "channel 1"), ("#00843D", 5, "channel 2")):
+for col, idx, lab in (("#C8102E", 4, "Rab7"), ("#00843D", 5, "Rab5")):
     ax.plot(t_min, R[:, idx], ".", ms=4, color=col, alpha=0.45)
     sm = ndi.uniform_filter1d(R[:, idx], 5)
     ax.plot(t_min, sm, "-", lw=2, color=col)
     ax.text(t_min[-1] + 0.15, sm[-1], lab, color=col, va="center", fontsize=11)
 ax.set_xlabel("time (min)")
 ax.set_ylabel("background-corrected mean (counts)")
-ax.set_title("The two channels change in opposite directions on this endosome")
+ax.set_title("Rab5 falls and Rab7 rises on this endosome over ten minutes")
 ax.margins(0.04); ax.set_xlim(-0.2, 11.6)
 fig.savefig(out / "fig3_intensity.png"); plt.close(fig)
 

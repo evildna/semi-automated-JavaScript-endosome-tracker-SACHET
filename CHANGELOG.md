@@ -49,7 +49,8 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   published measurements, instruction for instruction.
 ### Added (2026-12-25, example data)
 - `examples/MAX_Rab5Rab7-1/`: a real two-colour recording of one maturing endosome (61 frames,
-  10.03 s interval, 110 nm pixels, maximum-intensity projection) with the seed coordinates
+  10.03 s interval, 110 nm pixels, maximum-intensity projection; channel 1 Rab7, channel 2
+  Rab5) with the seed coordinates
   x = 51, y = 49, an illustrated step-by-step guide, a movie of the whole recording, a time
   montage, a channel-intensity figure, the trace behind it and the script that regenerates them.
   The figures are made in Python from the raw data and are documentation, not SACHET output; a
