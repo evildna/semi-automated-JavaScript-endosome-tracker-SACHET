@@ -1,4 +1,4 @@
-# Example dataset: `MAX_Rab5Rab7-1.tif`
+# Example dataset: `Rab5Rab7.tif`
 
 A real two-colour recording of one maturing endosome, provided so that a new user can run
 SACHET end to end on data of the kind it was written for. The synthetic stack in
@@ -9,11 +9,11 @@ what the analysis looks like on a cell.
 
 | | |
 |---|---|
-| File | `MAX_Rab5Rab7-1.tif`, 2.7 MB, ImageJ hyperstack |
+| File | `Rab5Rab7.tif`, 2.7 MB, ImageJ hyperstack |
 | Dimensions | 61 frames × 2 channels × 102 × 108 px, 16-bit |
 | Pixel size | 110 nm |
 | Frame interval | 10.03 s, so 10.0 min in total |
-| Projection | maximum-intensity projection of a z-stack (`MAX_` prefix); SACHET works on this single plane |
+| Projection | maximum-intensity projection of a z-stack; SACHET works on this single plane |
 | Seed | **x = 51, y = 49** on frame 1 |
 
 | Channels | channel 1 = **Rab7**, shown red; channel 2 = **Rab5**, shown green |
@@ -38,7 +38,7 @@ contour's median radius. Rab5 is bright at the start and fades; Rab7 gains over 
 period. The endosome travels as it matures, which is why re-seeding may be needed partway
 through.
 
-![Movie](illustration/movie_MAX_Rab5Rab7-1.gif)
+![Movie](illustration/movie_Rab5Rab7.gif)
 
 The whole recording, 61 frames at about 7 frames per second, with the followed endosome circled.
 
@@ -60,7 +60,7 @@ and no deconvolution. The numbers behind it are in `illustration/illustration_tr
 1. Install the plugin as described in the [top-level README](../../README.md): copy
    `lib/Demo_Plugins-0.1.0-SNAPSHOT.jar` into `Fiji.app/plugins/` and restart Fiji. The plugin's
    Java source is in [`../../plugin/`](../../plugin/) if you would rather build it yourself.
-2. Open `MAX_Rab5Rab7-1.tif` in Fiji. It opens as a two-channel composite; leave it on frame 1.
+2. Open `Rab5Rab7.tif` in Fiji. It opens as a two-channel composite; leave it on frame 1.
 3. Choose the **point tool** and click at **x = 51, y = 49**. Fiji shows the cursor position in
    its status bar, and *Edit ▸ Selection ▸ Specify…* sets the coordinates exactly.
 4. Open `scripts/SACHET_Endosome_Tracking.js` through *File ▸ Open*, set the script language to

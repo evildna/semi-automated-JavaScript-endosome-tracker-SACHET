@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate the illustration figures and movie for MAX_Rab5Rab7-1.tif.
+"""Regenerate the illustration figures and movie for Rab5Rab7.tif.
 
 Channel 1 is Rab7 (shown red), channel 2 is Rab5 (shown green).
 
@@ -7,7 +7,7 @@ Positions, radii and intensities are read from the reference SACHET run in
 `../expected_output/Polygon Metric.csv`, so the figures show what SACHET itself measured
 on this stack; only the pictures come from the raw data.
 
-    python3 make_illustrations.py [path/to/MAX_Rab5Rab7-1.tif] [path/to/Polygon Metric.csv] [out_dir]
+    python3 make_illustrations.py [path/to/Rab5Rab7.tif] [path/to/Polygon Metric.csv] [out_dir]
 
 Needs numpy, pandas, matplotlib, tifffile and Pillow.
 """
@@ -23,7 +23,7 @@ from matplotlib.patches import Circle
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-tif = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "MAX_Rab5Rab7-1.tif"
+tif = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "Rab5Rab7.tif"
 csv = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "expected_output" / "Polygon Metric.csv"
 out = Path(sys.argv[3]) if len(sys.argv) > 3 else HERE
 out.mkdir(parents=True, exist_ok=True)
@@ -137,6 +137,6 @@ for t in range(T):
     d.rectangle([5, Y * S - 12, 5 + int(round(S / PX)), Y * S - 9], fill=(255, 255, 255))
     d.text((5, Y * S - 26), "1 um", fill=(255, 255, 255))
     frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=64))
-frames[0].save(out / "movie_MAX_Rab5Rab7-1.gif", save_all=True, append_images=frames[1:],
+frames[0].save(out / "movie_Rab5Rab7.gif", save_all=True, append_images=frames[1:],
                duration=140, loop=0, optimize=True)
 print("written to", out)

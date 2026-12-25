@@ -48,12 +48,12 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   and setting `show_maxima_location = true` reproduces the 0.1.0 build used for the
   published measurements, instruction for instruction.
 ### Added (2026-12-25, example data)
-- `examples/MAX_Rab5Rab7-1/`: a real two-colour recording of one maturing endosome (61 frames,
+- `examples/Rab5Rab7/`: a real two-colour recording of one maturing endosome (61 frames,
   10.03 s interval, 110 nm pixels, maximum-intensity projection; channel 1 Rab7, channel 2
   Rab5) with the seed coordinates
   x = 51, y = 49, an illustrated step-by-step guide, a movie of the whole recording, a time
   montage, a channel-intensity figure, the trace behind it and the script that regenerates them.
-  `examples/MAX_Rab5Rab7-1/expected_output/Polygon Metric.csv`, a real Fiji run on that stack,
+  `examples/Rab5Rab7/expected_output/Polygon Metric.csv`, a real Fiji run on that stack,
   61 rows with the full column set of the plugin build in `lib/`. The figures and the movie are
   drawn at the contour positions and radii of that run; the pictures themselves come from the
   raw stack. Checked against the stack: the contour sits on an object brighter than its
@@ -67,7 +67,7 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   and the results table are untouched.
 
 ### Known
-- The parameter settings behind the reference run in `examples/MAX_Rab5Rab7-1/expected_output/`
+- The parameter settings behind the reference run in `examples/Rab5Rab7/expected_output/`
   are not yet recorded.
 - The plugin source still carries its `minimal-ij1-plugin` archetype identity
   (`com.mycompany`, "My Company", a non-existent `Main-Class`), and its `pom.xml` declares

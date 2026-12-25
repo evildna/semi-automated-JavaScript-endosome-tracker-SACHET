@@ -137,10 +137,10 @@ cell, one endosome, the tracking running in Fiji, and the curve fit. See
 
 ## Example dataset (real data)
 
-`examples/MAX_Rab5Rab7-1/` holds a real two-colour recording of one maturing endosome, 61 frames
+`examples/Rab5Rab7/` holds a real two-colour recording of one maturing endosome, 61 frames
 at 10.03 s and 110 nm pixels, with the seed coordinates, a movie, illustrated step-by-step
 instructions and the parameter values to use. See
-[examples/MAX_Rab5Rab7-1/README.md](examples/MAX_Rab5Rab7-1/README.md). The synthetic stack in
+[examples/Rab5Rab7/README.md](examples/Rab5Rab7/README.md). The synthetic stack in
 `demo/` remains the installation check with known ground truth.
 
 ## SACHET Pipeline (whole-cell candidates)
