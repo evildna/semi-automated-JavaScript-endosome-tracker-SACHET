@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""Regenerate the illustration figures, movie and trace for MAX_Rab5Rab7-1.tif.
+"""Regenerate the illustration figures and movie for MAX_Rab5Rab7-1.tif.
 
 Channel 1 is Rab7 (shown red), channel 2 is Rab5 (shown green).
 
-These are documentation figures made from the raw data in Python. They are NOT SACHET
-output: the intensities come from a plain disc that follows the endosome, not from the
-fitted contour, and no deconvolution is applied.
+Positions, radii and intensities are read from the reference SACHET run in
+`../expected_output/Polygon Metric.csv`, so the figures show what SACHET itself measured
+on this stack; only the pictures come from the raw data.
 
-    python3 make_illustrations.py [path/to/MAX_Rab5Rab7-1.tif] [output_dir]
+    python3 make_illustrations.py [path/to/MAX_Rab5Rab7-1.tif] [path/to/Polygon Metric.csv] [out_dir]
 
-Needs numpy, scipy, matplotlib, tifffile and Pillow.
+Needs numpy, pandas, matplotlib, tifffile and Pillow.
 """
-import sys, os
+import sys
 from pathlib import Path
 import numpy as np
+import pandas as pd
 import tifffile
-from scipy import ndimage as ndi
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -24,7 +24,8 @@ from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 tif = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / "MAX_Rab5Rab7-1.tif"
-out = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE
+csv = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE.parent / "expected_output" / "Polygon Metric.csv"
+out = Path(sys.argv[3]) if len(sys.argv) > 3 else HERE
 out.mkdir(parents=True, exist_ok=True)
 
 PX, DT = 0.110, 10.0335          # um per pixel, seconds per frame (from the ImageJ metadata)
@@ -32,29 +33,11 @@ SEED = (51.0, 49.0)              # x, y on frame 1
 A = tifffile.imread(tif).astype(float)          # T, C, Y, X
 T, C, Y, X = A.shape
 
-# --- follow the endosome: intensity-weighted centroid of the summed channels within 6 px,
-#     then both channels in a disc of radius 8 px, background = median of a 10-14 px annulus
-yy, xx = np.mgrid[0:Y, 0:X]
-cx, cy = SEED
-rec = []
-for t in range(T):
-    s = ndi.gaussian_filter(A[t, 0] + A[t, 1], 1.5)
-    m = np.hypot(xx - cx, yy - cy) <= 6
-    w = np.clip(s - np.percentile(s[m], 20), 0, None) * m
-    if w.sum() > 0:
-        cx, cy = (xx * w).sum() / w.sum(), (yy * w).sum() / w.sum()
-    d = np.hypot(xx - cx, yy - cy)
-    disc, ann = d <= 8, (d > 10) & (d <= 14)
-    rec.append((t, t * DT, cx, cy,
-                A[t, 0][disc].mean() - np.median(A[t, 0][ann]),
-                A[t, 1][disc].mean() - np.median(A[t, 1][ann])))
-R = np.array(rec)
-cen = R[:, 2:4]
-np.savetxt(out / "illustration_trace.csv",
-           np.column_stack([R[:, 0] + 1, R[:, 1], R[:, 2], R[:, 3], R[:, 4], R[:, 5]]),
-           delimiter=",", fmt="%.2f",
-           header="frame,time_s,centre_x_px,centre_y_px,Rab7_ch1_disc_mean_bgcorr,Rab5_ch2_disc_mean_bgcorr",
-           comments="")
+P = pd.read_csv(csv)
+cen = P[["X Centroid", "Y Centroid"]].values
+rad = P["Median Radius"].values
+rab7, rab5 = P["AVG Intensity-Red"].values, P["AVG Intensity-Green"].values
+t_min = np.arange(len(P)) * DT / 60
 
 LO = np.percentile(A[:, 0], 1), np.percentile(A[:, 0], 99.7)
 HI = np.percentile(A[:, 1], 1), np.percentile(A[:, 1], 99.7)
@@ -82,15 +65,15 @@ axes[1].imshow(rgb(0)[int(SEED[1]) - h:int(SEED[1]) + h, int(SEED[0]) - h:int(SE
                interpolation="nearest",
                extent=[SEED[0] - h, SEED[0] + h, SEED[1] + h, SEED[1] - h])
 axes[1].plot(*SEED, marker="+", ms=18, mew=2, color="w")
-axes[1].add_patch(Circle(SEED, 5.2, ec="w", fc="none", lw=0.8, ls="--"))
-axes[1].set_title("Zoom: ring radius ≈ 0.6 µm")
+axes[1].add_patch(Circle(cen[0], rad[0], ec="w", fc="none", lw=0.8, ls="--"))
+axes[1].set_title(f"Zoom: the contour on frame 1, radius {rad[0] * PX * 1000:.0f} nm")
 for ax, letter in zip(axes, "ab"):
     ax.set_xticks([]); ax.set_yticks([])
     for sp in ax.spines.values(): sp.set_visible(False)
     ax.text(-0.02, 1.08, letter, transform=ax.transAxes, fontweight="bold", fontsize=12)
 fig.savefig(out / "fig1_seed.png"); plt.close(fig)
 
-# --- figure 2: time montage
+# --- figure 2: time montage, at the contour's own position and radius
 ts, h = [0, 12, 24, 36, 48, 60], 20
 fig, axes = plt.subplots(3, len(ts), figsize=(7.2, 3.9), layout="constrained")
 for j, t in enumerate(ts):
@@ -102,7 +85,7 @@ for j, t in enumerate(ts):
     for i, im in enumerate([np.dstack([r, z, z]), np.dstack([z, g, z]), rgb(t)[sl]]):
         ax = axes[i, j]
         ax.imshow(im, interpolation="nearest")
-        ax.add_patch(Circle((cen[t, 0] - (cxc - h), cen[t, 1] - (cyc - h)), 8,
+        ax.add_patch(Circle((cen[t, 0] - (cxc - h), cen[t, 1] - (cyc - h)), rad[t],
                             ec="w", fc="none", lw=0.6, ls="--"))
         ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values(): sp.set_visible(False)
@@ -112,26 +95,43 @@ for i, lab in enumerate(["Rab7 (ch 1)", "Rab5 (ch 2)", "merge"]):
 axes[2, 0].plot([2, 2 + 1 / PX], [2 * h - 3, 2 * h - 3], color="w", lw=2.5)
 fig.savefig(out / "fig2_montage.png"); plt.close(fig)
 
-# --- figure 3: channel intensities
-t_min = R[:, 1] / 60
+# --- figure 3: the ring intensities SACHET reported
 fig, ax = plt.subplots(figsize=(7.2, 3.4), layout="constrained")
-for col, idx, lab in (("#C8102E", 4, "Rab7"), ("#00843D", 5, "Rab5")):
-    ax.plot(t_min, R[:, idx], ".", ms=4, color=col, alpha=0.45)
-    sm = ndi.uniform_filter1d(R[:, idx], 5)
+for col, y, lab in (("#C8102E", rab7, "Rab7"), ("#00843D", rab5, "Rab5")):
+    ax.plot(t_min, y, ".", ms=4, color=col, alpha=0.45)
+    sm = np.convolve(y, np.ones(5) / 5, mode="same"); sm[:2], sm[-2:] = y[:2], y[-2:]
     ax.plot(t_min, sm, "-", lw=2, color=col)
     ax.text(t_min[-1] + 0.15, sm[-1], lab, color=col, va="center", fontsize=11)
 ax.set_xlabel("time (min)")
-ax.set_ylabel("background-corrected mean (counts)")
-ax.set_title("Rab5 falls and Rab7 rises on this endosome over ten minutes")
-ax.margins(0.04); ax.set_xlim(-0.2, 11.6)
+ax.set_ylabel("mean ring intensity (counts)")
+ax.set_title("The reference run: Rab5 falls, Rab7 rises")
+ax.margins(0.04); ax.set_xlim(-0.2, 11.0)
 fig.savefig(out / "fig3_intensity.png"); plt.close(fig)
 
-# --- movie
+# --- figure 4: contour size and the path it travelled
+fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), layout="constrained")
+axes[0].plot(t_min, rad * PX * 1000, "-", lw=1.5, color="#333333")
+axes[0].set_xlabel("time (min)"); axes[0].set_ylabel("median radius (nm)")
+axes[0].set_title("Contour radius stays near 600 nm")
+axes[1].plot(cen[:, 0], cen[:, 1], "-", lw=1.2, color="#333333")
+axes[1].plot(*cen[0], "o", ms=6, color="#00843D")
+axes[1].plot(*cen[-1], "s", ms=6, color="#C8102E")
+axes[1].text(cen[0, 0] + 0.6, cen[0, 1], "start", fontsize=9, color="#00843D")
+axes[1].text(cen[-1, 0] + 0.6, cen[-1, 1], "end", fontsize=9, color="#C8102E")
+axes[1].set_xlabel("x (px)"); axes[1].set_ylabel("y (px)"); axes[1].invert_yaxis()
+travel = np.hypot(*(cen[-1] - cen[0]))
+axes[1].set_title(f"The endosome travels {travel * PX:.2f} µm")
+for ax, letter in zip(axes, "ab"):
+    ax.margins(0.08)
+    ax.text(-0.14, 1.06, letter, transform=ax.transAxes, fontweight="bold", fontsize=12)
+fig.savefig(out / "fig4_contour.png"); plt.close(fig)
+
+# --- movie, with the contour position and radius of the reference run
 S, frames = 3, []
 for t in range(T):
     img = Image.fromarray((rgb(t) * 255).astype(np.uint8)).resize((X * S, Y * S), Image.NEAREST)
     d = ImageDraw.Draw(img)
-    cxp, cyp, rr = cen[t, 0] * S, cen[t, 1] * S, 8 * S
+    cxp, cyp, rr = cen[t, 0] * S, cen[t, 1] * S, rad[t] * S
     d.ellipse([cxp - rr, cyp - rr, cxp + rr, cyp + rr], outline=(255, 255, 255), width=1)
     d.text((5, 4), f"{t * DT / 60:5.2f} min  frame {t + 1}/{T}", fill=(255, 255, 255))
     d.rectangle([5, Y * S - 12, 5 + int(round(S / PX)), Y * S - 9], fill=(255, 255, 255))

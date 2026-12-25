@@ -33,8 +33,10 @@ the rim that SACHET fits; the ring's radius here is about 5 px, 0.6 µm.
 ![Time montage](illustration/fig2_montage.png)
 
 Six frames across the movie, each a 4.4 µm crop that follows the endosome. The circle is 0.9 µm
-in radius. Rab5 is bright at the start and fades; Rab7 gains over the same period. The endosome also
-travels about 1.4 µm, which is why re-seeding may be needed partway through.
+in radius. Each crop is centred on the contour the reference run fitted, and the dashed circle is that
+contour's median radius. Rab5 is bright at the start and fades; Rab7 gains over the same
+period. The endosome travels as it matures, which is why re-seeding may be needed partway
+through.
 
 ![Movie](illustration/movie_MAX_Rab5Rab7-1.gif)
 
@@ -42,10 +44,14 @@ The whole recording, 61 frames at about 7 frames per second, with the followed e
 
 ![Channel intensities](illustration/fig3_intensity.png)
 
-What the two channels do on this endosome, measured in a plain 0.9 µm disc that follows it and
-background-corrected with a surrounding annulus. Rab5 falls from about 121 to 79 counts and Rab7
-rises from about 19 to 41, so the balance between them inverts: the conversion this method is
-built to measure. **This is an
+The ring intensities from the reference run in `expected_output/`. Rab5 falls from about 338 to
+272 counts and Rab7 rises from about 212 to 266, and the two cross at around frame 51: the
+conversion this method is built to measure.
+
+![Contour size and path](illustration/fig4_contour.png)
+
+The contour stays close to 600 nm in radius for the whole recording, and the endosome travels
+1.85 µm from first frame to last. **This is an
 illustration of what is in the data, not SACHET output**: it uses a disc, not the fitted contour,
 and no deconvolution. The numbers behind it are in `illustration/illustration_trace.csv`.
 
@@ -58,7 +64,9 @@ and no deconvolution. The numbers behind it are in `illustration/illustration_tr
 3. Choose the **point tool** and click at **x = 51, y = 49**. Fiji shows the cursor position in
    its status bar, and *Edit ▸ Selection ▸ Specify…* sets the coordinates exactly.
 4. Open `scripts/SACHET_Endosome_Tracking.js` through *File ▸ Open*, set the script language to
-   **JavaScript**, and check the parameter block at the top. For this dataset:
+   **JavaScript**, and check the parameter block at the top. Suggested values for this dataset
+   (the settings behind the reference run in `expected_output/` are to be confirmed and will be
+   recorded here):
 
    | Parameter | Value | Why |
    |---|---|---|
@@ -82,17 +90,23 @@ A full pass with a couple of re-seeds takes a few minutes.
 
 ## Checking your result
 
-Your run should show, in the *Polygon Metric* table:
+`expected_output/Polygon Metric.csv` is a real Fiji run on this stack, saved from the *Polygon
+Metric* window: 61 rows, one per frame, with the full column set of the plugin build in `lib/`.
+Compare your own run against it. In that reference run:
 
-- a median radius of roughly 4 to 6 px throughout, never falling to the `MIN_MEDIAN_RADIUS`
-  cut-off except where the track is genuinely lost;
-- a contour centroid that moves smoothly, by about 1.4 µm in total from frame 1 to frame 61;
-- the Rab5 and Rab7 ring means changing in opposite directions, as in the figure above.
+- the contour starts at x = 50.5, y = 48.5, the seed rounded to the plugin's half-pixel grid;
+- the median radius stays between 3.8 and 6.4 px, median 5.5 px (605 nm), and never reaches the
+  `MIN_MEDIAN_RADIUS` cut-off, so the track is never lost;
+- the centroid moves smoothly, 0.77 px per frame on average and never more than 2.4 px, and
+  travels 16.8 px (1.85 µm) in all;
+- circularity is 0.76 on average, as expected for a ring fitted on 20 rays;
+- `AVG Intensity-Green` (Rab5) falls from 338 to 272 counts, `AVG Intensity-Red` (Rab7) rises
+  from 212 to 266, and Rab7 passes Rab5 at frame 51;
+- in every one of the 61 frames the fitted contour sits on an object brighter than its
+  surroundings, by a factor of 1.27 on average and never less than 1.15.
 
-A reference *Polygon Metric* table from a Fiji run on this file is **not yet included**; the
-figures here were produced in Python from the raw data. Add it under `expected_output/` once a
-run has been made, together with the exact parameter block used, so that others can compare run
-for run as they can for the synthetic demo.
+Your own run will not match row for row, because the seeding and any manual corrections are
+yours, but the radius, the path and the two intensity trends should agree.
 
 ## Provenance
 

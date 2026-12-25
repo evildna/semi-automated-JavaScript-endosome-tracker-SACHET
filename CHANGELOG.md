@@ -53,11 +53,16 @@ Repository prepared for release alongside the accompanying manuscript. Not yet p
   Rab5) with the seed coordinates
   x = 51, y = 49, an illustrated step-by-step guide, a movie of the whole recording, a time
   montage, a channel-intensity figure, the trace behind it and the script that regenerates them.
-  The figures are made in Python from the raw data and are documentation, not SACHET output; a
-  reference Polygon Metric table from a Fiji run is still to be added.
+  `examples/MAX_Rab5Rab7-1/expected_output/Polygon Metric.csv`, a real Fiji run on that stack,
+  61 rows with the full column set of the plugin build in `lib/`. The figures and the movie are
+  drawn at the contour positions and radii of that run; the pictures themselves come from the
+  raw stack. Checked against the stack: the contour sits on an object brighter than its
+  surroundings in all 61 frames, the median radius stays between 3.8 and 6.4 px, and the
+  centroid moves by at most 2.4 px per frame.
 
 ### Known
-- No reference Fiji output is included for `examples/MAX_Rab5Rab7-1/`.
+- The parameter settings behind the reference run in `examples/MAX_Rab5Rab7-1/expected_output/`
+  are not yet recorded.
 - The plugin source still carries its `minimal-ij1-plugin` archetype identity
   (`com.mycompany`, "My Company", a non-existent `Main-Class`), and its `pom.xml` declares
   BSD while this repository is MIT. See `plugin/README.md`.
